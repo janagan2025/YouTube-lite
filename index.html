@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="A lightweight YouTube launch dashboard designed for Brave on Android.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>YouTube Lite</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="play">▶</span><span>YouTube <b>Lite</b></span></div>
+      <span class="tag">BRAVE EDITION</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR VIDEO SPACE</p>
+      <h1>எதைப் பார்க்க விரும்புகிறீர்கள்?</h1>
+      <p class="sub">எளிய, வேகமான YouTube அணுகல். Playback Brave Browser வழியாகத் திறக்கப்படும்.</p>
+      <form id="searchForm" class="search">
+        <input id="searchInput" type="search" placeholder="YouTube-இல் தேடுங்கள்..." autocomplete="off" aria-label="YouTube search">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+    </section>
+
+    <section class="quick">
+      <a class="tile primary" href="https://www.youtube.com/" target="_self">
+        <span class="tile-icon">▶</span><span><b>YouTube</b><small>வீடியோக்கள்</small></span><span class="arrow">↗</span>
+      </a>
+      <a class="tile" href="https://music.youtube.com/" target="_self">
+        <span class="tile-icon music">♫</span><span><b>YouTube Music</b><small>இசை மற்றும் Audio</small></span><span class="arrow">↗</span>
+      </a>
+      <a class="tile" href="https://www.youtube.com/feed/subscriptions" target="_self">
+        <span class="tile-icon">▤</span><span><b>Subscriptions</b><small>நீங்கள் பின்தொடர்பவை</small></span><span class="arrow">↗</span>
+      </a>
+      <a class="tile" href="https://www.youtube.com/feed/library" target="_self">
+        <span class="tile-icon">▣</span><span><b>Library</b><small>History மற்றும் சேமிப்புகள்</small></span><span class="arrow">↗</span>
+      </a>
+    </section>
+
+    <section class="tip">
+      <div class="tip-mark">盾</div>
+      <div>
+        <b>Brave Shields-ஐச் சரிபார்க்கவும்</b>
+        <p>YouTube திறந்தபின் Brave-இன் Shields ஐகானைத் தொட்டு Shields இயக்கத்தில் இருப்பதை உறுதிசெய்யவும். Blocking முடிவுகள் மாறக்கூடும்.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>YouTube Lite is an independent launcher, not an official YouTube app.</span>
+      <button id="installBtn" class="install" hidden>Install App</button>
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
