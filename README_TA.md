@@ -1,27 +1,45 @@
-# YouTube Lite – Brave Edition
+# YouTube Lite — Chrome / Brave Edition
 
-இது YouTube-இன் மாற்று player அல்ல. Brave Browser வழியாக YouTube / YouTube Music அதிகாரப்பூர்வ தளங்களைத் திறக்கும் installable PWA dashboard.
+## இது என்ன
+Chrome (Android) மற்றும் Brave-இல் install ஆகும் lightweight PWA.
+இரண்டு playback modes:
 
-## முக்கிய வரம்பு
-- இந்த PWA தானாக YouTube விளம்பரங்களை நீக்காது.
-- இது YouTube network traffic-ஐ proxy செய்யாது; YouTube-இன் விளம்பரங்களை மாற்றவோ மறைக்கவோ முயற்சிக்காது.
-- YouTube playback Brave-இல் திறக்கப்படும். Brave Shields தடுக்கக்கூடிய விளம்பரங்கள் மட்டுமே தடுக்கப்படலாம்; YouTube மாற்றங்களால் முடிவுகள் மாறலாம்.
-- PWA-ஐ Brave-இல் இருந்து நிறுவ வேண்டும். வேறு browser-இல் நிறுவினால் Brave Shields கிடைக்காது.
-- சில Android / Brave பதிப்புகளில் external site navigation PWA-விலிருந்து browser tab-க்கு மாறக்கூடும்.
+1. **Native YouTube** — அதிகாரப்பூர்வ YouTube. Ads வரும் (Brave Shields / DNS தேவை).
+2. **Ad-Free** — Invidious / Piped (third-party proxy). Ads block ஆகும்.
 
-## Android-இல் பயன்படுத்துவது
-1. இந்த project-ஐ HTTPS hosting-இல் publish செய்யவும் (உதா. GitHub Pages). `file://` வழியாக PWA install ஆகாது.
-2. Samsung phone-இல் Brave Browser திறந்து அந்த HTTPS URL-ஐச் செல்லவும்.
-3. Brave menu → Add to Home screen / Install app என்பதைத் தேர்ந்தெடுக்கவும். கிடைக்கும் menu பெயர் பதிப்பைப் பொறுத்து மாறலாம்.
-4. YouTube திறந்தபின் address bar-இல் உள்ள Brave Shields ஐகானைத் தொட்டு Shields இயக்கத்தில் இருப்பதைச் சரிபார்க்கவும்.
-5. YouTube-இல் sign in செய்வது விருப்பமானது; தனிப்பட்ட சாதனத்தில் மட்டுமே sign in செய்யவும்.
+## முக்கிய உண்மை (தயவுசெய்து படிக்கவும்)
+- **PWA மட்டும் Chrome-இல் YouTube ads-ஐ நேரடியாக block செய்ய முடியாது.**
+  YouTube ads same-origin-இல் வருகின்றன; service worker external requests-ஐ intercept செய்ய முடியாது.
+- "Ad-Free" mode **Invidious / Piped** என்ற third-party proxy-ஐ பயன்படுத்துகிறது.
+  இது YouTube அல்ல; server reliability, availability மாறக்கூடும். தனிப்பட்ட தரவு அந்த server-க்கு செல்லும்.
+- **Chrome + YouTube app அனைத்திலும் ads block வேண்டுமா?** DNS அமைக்கவும்:
+  - [AdGuard DNS](https://adguard-dns.io/) → `94.140.14.14`, `94.140.15.15`
+  - [NextDNS](https://nextdns.io/) → custom profile
+  - Android: Settings → Network → Private DNS → hostname (`xxxx.dns.nextdns.io`)
+- Brave-இல் Native mode + Shields ON சிறந்த combo.
 
-## Deploy
-GitHub repository-க்கு இந்தக் கோப்புகளை upload செய்து GitHub Pages-ஐ இயக்கலாம். HTTPS URL கிடைத்ததும் Brave-இல் திறந்து install செய்யவும்.
+## Chrome-இல் install
+1. HTTPS host-இல் deploy (GitHub Pages).
+2. Chrome-இல் URL திறக்கவும்.
+3. Menu → **Add to Home screen** / **Install app**.
+4. `icon-192.png`, `icon-512.png` **PNG** files அவசியம் (SVG மட்டும் போதாது).
+5. `manifest.webmanifest` valid ஆக இருக்க வேண்டும்.
+
+## Ad-Free mode உபயோகம்
+1. Mode toggle → **Ad-Free**.
+2. Instance தேர்வு செய்யவும் (yewtu.be, piped.video, …).
+3. Search / tiles → proxy வழியாக YouTube திறக்கும்; ads block ஆகும்.
+4. Instance வேலை செய்யவில்லை என்றால் ↻ refresh அழுத்தவும்.
 
 ## கோப்புகள்
-- `index.html` – PWA interface
-- `styles.css` – responsive dark UI
-- `app.js` – YouTube search + install prompt
-- `manifest.webmanifest` – PWA metadata
-- `sw.js` – app shell offline cache மட்டும்
+- `index.html` — UI + mode toggle
+- `styles.css` — dark responsive UI
+- `app.js` — search, mode, instances, install prompt
+- `sw.js` — same-origin shell cache மட்டும் (YouTube/Invidious/Piped-ஐ touch செய்யாது)
+- `manifest.webmanifest` — PWA metadata (PNG icons தேவை)
+
+## வரம்புகள்
+- Native mode-இல் ads வரும்.
+- Invidious/Piped instances தற்காலிகமாக down ஆகலாம்.
+- YouTube Music-க்கு ad-free option இல்லை (Invidious-க்கு Music UI இல்லை); DNS பயன்படுத்தவும்.
+- இது official YouTube app அல்ல.
