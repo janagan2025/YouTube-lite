@@ -1,15 +1,33 @@
 {
-  "id": "./",
-  "name": "YouTube Lite – Brave Edition",
+  "name": "YouTube Lite — Brave/Chrome Edition",
   "short_name": "YT Lite",
-  "description": "A lightweight YouTube launcher designed to be installed from Brave on Android.",
-  "start_url": "./",
+  "description": "Lightweight YouTube launcher with native and ad-free (Invidious/Piped) playback modes.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0b0d",
-  "theme_color": "#101010",
   "orientation": "portrait",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "lang": "ta",
+  "categories": ["entertainment", "utilities"],
   "icons": [
-    {"src":"./icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
