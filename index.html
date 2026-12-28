@@ -4,55 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101010">
-  <meta name="description" content="A lightweight YouTube launch dashboard designed for Brave on Android.">
+  <meta name="description" content="Lightweight YouTube launcher PWA for Chrome / Brave on Android. Supports native YouTube and ad-free Invidious/Piped playback modes.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./styles.css">
   <title>YouTube Lite</title>
 </head>
 <body>
   <main class="shell">
     <header class="top">
-      <div class="brand"><span class="play">▶</span><span>YouTube <b>Lite</b></span></div>
-      <span class="tag">BRAVE EDITION</span>
+      <div class="brand"><span class="play" aria-hidden="true">▶</span><span>YouTube <b>Lite</b></span></div>
+      <span class="tag">CHROME / BRAVE</span>
     </header>
 
     <section class="hero">
       <p class="eyebrow">YOUR VIDEO SPACE</p>
       <h1>எதைப் பார்க்க விரும்புகிறீர்கள்?</h1>
-      <p class="sub">எளிய, வேகமான YouTube அணுகல். Playback Brave Browser வழியாகத் திறக்கப்படும்.</p>
-      <form id="searchForm" class="search">
-        <input id="searchInput" type="search" placeholder="YouTube-இல் தேடுங்கள்..." autocomplete="off" aria-label="YouTube search">
-        <button type="submit" aria-label="Search">⌕</button>
+      <p class="sub" id="modeSubtitle">Native YouTube mode — ads may appear. Ad-free mode-க்கு கீழே மாற்றவும்.</p>
+
+      <form id="searchForm" class="search"
+            action="https://www.youtube.com/results" method="get">
+        <input id="searchInput" name="search_query" type="search"
+               placeholder="YouTube-இல் தேடுங்கள்..." autocomplete="off"
+               aria-label="YouTube-இல் தேடு">
+        <button type="submit" aria-label="தேடு">⌕</button>
       </form>
     </section>
 
+    <section class="mode" aria-labelledby="modeHeading">
+      <h2 id="modeHeading" class="section-title">Playback Mode</h2>
+      <div class="mode-toggle" role="tablist">
+        <button type="button" role="tab" data-mode="youtube"
+                class="mode-btn active" aria-selected="true">
+          <b>Native YouTube</b>
+          <small>அதிகாரப்பூர்வம் · Ads வரும்</small>
+        </button>
+        <button type="button" role="tab" data-mode="adfree"
+                class="mode-btn" aria-selected="false">
+          <b>Ad-Free</b>
+          <small>Invidious / Piped proxy</small>
+        </button>
+      </div>
+      <p class="mode-note" id="modeNote">
+        Ad-Free mode third-party server (Invidious/Piped) வழியாக YouTube-ஐ proxy செய்யும்.
+        Ads block ஆகும், ஆனால் server reliability மாறக்கூடும். Official YouTube அல்ல.
+      </p>
+      <div class="instance-row" id="instanceRow" hidden>
+        <label for="instanceSelect">Instance:</label>
+        <select id="instanceSelect"></select>
+        <button type="button" id="refreshInstances" aria-label="Refresh">↻</button>
+      </div>
+    </section>
+
     <section class="quick">
-      <a class="tile primary" href="https://www.youtube.com/" target="_self">
-        <span class="tile-icon">▶</span><span><b>YouTube</b><small>வீடியோக்கள்</small></span><span class="arrow">↗</span>
+      <a class="tile primary" data-link="home" href="https://www.youtube.com/" target="_self">
+        <span class="tile-icon" aria-hidden="true">▶</span>
+        <span><b>YouTube</b><small>வீடியோக்கள்</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="tile" href="https://music.youtube.com/" target="_self">
-        <span class="tile-icon music">♫</span><span><b>YouTube Music</b><small>இசை மற்றும் Audio</small></span><span class="arrow">↗</span>
+      <a class="tile" data-link="music" href="https://music.youtube.com/" target="_self">
+        <span class="tile-icon music" aria-hidden="true">♫</span>
+        <span><b>YouTube Music</b><small>இசை மற்றும் Audio</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="tile" href="https://www.youtube.com/feed/subscriptions" target="_self">
-        <span class="tile-icon">▤</span><span><b>Subscriptions</b><small>நீங்கள் பின்தொடர்பவை</small></span><span class="arrow">↗</span>
+      <a class="tile" data-link="subs" href="https://www.youtube.com/feed/subscriptions" target="_self">
+        <span class="tile-icon" aria-hidden="true">▤</span>
+        <span><b>Subscriptions</b><small>நீங்கள் பின்தொடர்பவை</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="tile" href="https://www.youtube.com/feed/library" target="_self">
-        <span class="tile-icon">▣</span><span><b>Library</b><small>History மற்றும் சேமிப்புகள்</small></span><span class="arrow">↗</span>
+      <a class="tile" data-link="library" href="https://www.youtube.com/feed/library" target="_self">
+        <span class="tile-icon" aria-hidden="true">▣</span>
+        <span><b>Library</b><small>History மற்றும் சேமிப்புகள்</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
       </a>
     </section>
 
     <section class="tip">
-      <div class="tip-mark">盾</div>
+      <div class="tip-mark" aria-hidden="true">🛡️</div>
       <div>
-        <b>Brave Shields-ஐச் சரிபார்க்கவும்</b>
-        <p>YouTube திறந்தபின் Brave-இன் Shields ஐகானைத் தொட்டு Shields இயக்கத்தில் இருப்பதை உறுதிசெய்யவும். Blocking முடிவுகள் மாறக்கூடும்.</p>
+        <b>Ads முழுமையாக block செய்ய வேண்டுமா?</b>
+        <p>Chrome-இல் PWA மட்டும் YouTube ads-ஐ block செய்ய முடியாது. Ad-Free mode (Invidious/Piped) அல்லது
+        <a href="https://adguard-dns.io/" target="_blank" rel="noopener">AdGuard DNS</a> /
+        <a href="https://nextdns.io/" target="_blank" rel="noopener">NextDNS</a> அமைப்பது சிறந்தது.
+        DNS system-wide block செய்யும் — Chrome, YouTube app எல்லாம்.</p>
       </div>
     </section>
 
     <footer>
-      <span>YouTube Lite is an independent launcher, not an official YouTube app.</span>
-      <button id="installBtn" class="install" hidden>Install App</button>
+      <span>Independent launcher — official YouTube app அல்ல.</span>
+      <button id="installBtn" class="install" type="button" hidden>Install App</button>
     </footer>
   </main>
   <script src="./app.js"></script>
